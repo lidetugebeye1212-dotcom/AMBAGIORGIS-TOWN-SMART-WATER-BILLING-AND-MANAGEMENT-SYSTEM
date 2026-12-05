@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Notifications Log</h3>
+  {% if user.is_super_admin %}<a href="{% url 'notifications:announce' %}" class="btn btn-primary btn-sm">Send Announcement</a>{% endif %}
+</div>
+<div class="card kpi-card"><div class="card-body table-responsive">
+  <table class="table table-sm">
+    <thead><tr><th>Type</th><th>Customer</th><th>Title</th><th>Status</th><th>Created</th></tr></thead>
+    <tbody>
+      {% for n in notifications %}
+      <tr><td>{{ n.get_notification_type_display }}</td><td>{{ n.customer.customer_code|default:"-" }}</td><td>{{ n.title }}</td><td>{{ n.get_status_display }}</td><td>{{ n.created_at }}</td></tr>
+      {% empty %}<tr><td colspan="5" class="text-center text-muted">No notifications yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

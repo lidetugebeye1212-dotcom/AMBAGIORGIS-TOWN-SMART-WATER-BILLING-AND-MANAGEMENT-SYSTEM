@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card kpi-card p-4 mx-auto" style="max-width: 600px;">
+  <h4 class="text-center fw-bold text-primary">Ambagiorgis Town Water Office</h4>
+  <p class="text-center text-muted mb-4">Official Payment Receipt</p>
+  <p><strong>Receipt Number:</strong> {{ allocation.receipt_number }}</p>
+  <p><strong>Customer:</strong> {{ allocation.bill.customer.customer_code }} - {{ allocation.bill.customer.full_name }}</p>
+  <p><strong>Bill Number:</strong> {{ allocation.bill.bill_number }}</p>
+  <p><strong>Bank & Reference:</strong> {{ allocation.transaction.bank_name }} / {{ allocation.transaction.transaction_reference }}</p>
+  <p><strong>Amount Allocated:</strong> <span class="fs-5 fw-bold text-success">{{ allocation.amount }} ETB</span></p>
+  <p><strong>Remaining Bill Balance:</strong> {{ allocation.bill.outstanding_balance }} ETB</p>
+  <p><strong>Date:</strong> {{ allocation.allocated_at }}</p>
+  <div class="mt-3"><button onclick="window.print()" class="btn btn-outline-primary btn-sm">Print Receipt</button></div>
+</div>
+{% endblock %}

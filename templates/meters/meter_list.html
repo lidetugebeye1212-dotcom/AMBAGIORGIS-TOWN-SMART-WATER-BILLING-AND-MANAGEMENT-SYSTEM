@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Water Meters</h3>
+  {% if user.is_super_admin or user.is_billing_officer %}
+  <a href="{% url 'meters:add' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Register Meter</a>
+  {% endif %}
+</div>
+<div class="card kpi-card"><div class="card-body table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Meter #</th><th>Customer</th><th>Installed</th><th>Initial Reading</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for m in meters %}
+      <tr>
+        <td><a href="{% url 'meters:detail' m.pk %}">{{ m.meter_number }}</a></td>
+        <td>{{ m.customer.customer_code }} - {{ m.customer.full_name }}</td>
+        <td>{{ m.installation_date }}</td>
+        <td>{{ m.initial_reading }}</td>
+        <td><span class="badge bg-secondary">{{ m.get_status_display }}</span></td>
+        <td>
+          <a href="{% url 'meters:detail' m.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
+          {% if m.status == 'ACTIVE' and user.is_super_admin or m.status == 'ACTIVE' and user.is_billing_officer %}
+          <a href="{% url 'meters:replace' m.pk %}" class="btn btn-outline-warning btn-sm">Replace</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="6" class="text-center text-muted">No meters registered.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

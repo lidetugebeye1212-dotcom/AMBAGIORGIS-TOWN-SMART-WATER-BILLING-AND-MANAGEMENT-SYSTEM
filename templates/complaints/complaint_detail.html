@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Complaint {{ complaint.complaint_number }}</h3>
+<p class="text-muted">{{ complaint.customer.customer_code }} - {{ complaint.customer.full_name }} | {{ complaint.get_category_display }}</p>
+<div class="card kpi-card p-3 mb-4"><p class="mb-0">{{ complaint.description }}</p></div>
+<div class="card kpi-card p-3">
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Update Complaint</button>
+    <a href="{% url 'complaints:list' %}" class="btn btn-secondary">Back</a>
+  </form>
+</div>
+{% endblock %}

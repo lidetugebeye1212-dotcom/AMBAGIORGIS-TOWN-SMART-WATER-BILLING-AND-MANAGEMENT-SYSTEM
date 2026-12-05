@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Send Water Office Announcement</h3>
+<div class="card kpi-card p-3">
+  <form method="post">{% csrf_token %}
+    <div class="mb-3"><label class="form-label">Target Category (optional)</label><select name="category" class="form-select"><option value="">All Active Customers</option>{% for val, label in categories %}<option value="{{ val }}">{{ label }}</option>{% endfor %}</select></div>
+    <div class="mb-3"><label class="form-label">Title</label><input type="text" name="title" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Message</label><textarea name="message" class="form-control" rows="4" required></textarea></div>
+    <button type="submit" class="btn btn-primary">Send Announcement</button>
+    <a href="{% url 'notifications:list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

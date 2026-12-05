@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">{% if object %}Edit Customer {{ object.customer_code }}{% else %}Add Customer{% endif %}</h3>
+<div class="card kpi-card"><div class="card-body">
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{% url 'customers:list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

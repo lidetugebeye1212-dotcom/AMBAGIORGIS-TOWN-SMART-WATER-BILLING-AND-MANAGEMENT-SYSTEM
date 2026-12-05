@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Replace Meter: {{ old_meter.meter_number }}</h3>
+<div class="card kpi-card"><div class="card-body">
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <button type="submit" class="btn btn-warning">Confirm Replacement</button>
+    <a href="{% url 'meters:detail' old_meter.pk %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

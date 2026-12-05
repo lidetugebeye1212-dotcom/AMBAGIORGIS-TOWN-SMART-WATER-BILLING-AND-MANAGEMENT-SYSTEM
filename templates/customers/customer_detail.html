@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="mb-0">{{ customer.full_name }} ({{ customer.customer_code }})</h3>
+    <small class="text-muted">{{ customer.get_category_display }} | {{ customer.get_status_display }} | Registered {{ customer.registration_date }}</small>
+  </div>
+  <div class="d-flex gap-2">
+    {% if user.is_super_admin or user.is_billing_officer %}
+    <a href="{% url 'customers:edit' customer.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+    <form method="post" action="{% url 'customers:telegram_otp' customer.pk %}">{% csrf_token %}<button class="btn btn-info btn-sm text-white">Generate Telegram OTP</button></form>
+    {% if customer.status == 'ACTIVE' %}
+    <form method="post" action="{% url 'customers:deactivate' customer.pk %}">{% csrf_token %}<button class="btn btn-outline-danger btn-sm">Deactivate</button></form>
+    {% endif %}
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card kpi-card p-3">
+    <h6>Contact & Location</h6>
+    <p class="mb-1"><strong>Phone:</strong> {{ customer.phone_number }}</p>
+    <p class="mb-1"><strong>Address:</strong> {{ customer.address }} {% if customer.kebele %}(Kebele {{ customer.kebele }}){% endif %}</p>
+    <p class="mb-0"><strong>Telegram:</strong> {% if customer.is_telegram_linked %}Verified ({{ customer.telegram_account.telegram_username|default:customer.telegram_account.telegram_user_id }}){% else %}Not linked{% endif %}</p>
+  </div></div>
+  <div class="col-md-6"><div class="card kpi-card p-3">
+    <h6>Assigned Meters</h6>
+    {% for m in meters %}
+      <div><a href="{% url 'meters:detail' m.pk %}">{{ m.meter_number }}</a> - <span class="badge bg-secondary">{{ m.get_status_display }}</span> (Installed {{ m.installation_date }})</div>
+    {% empty %}<span class="text-muted">No meters assigned.</span>{% endfor %}
+  </div></div>
+</div>
+
+<div class="card kpi-card mb-4">
+  <div class="card-header bg-white fw-bold">Billing History</div>
+  <div class="card-body table-responsive p-0">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Bill #</th><th>Period</th><th>Consumption</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for b in bills %}
+        <tr><td><a href="{% url 'billing:bill_detail' b.pk %}">{{ b.bill_number }}</a></td><td>{{ b.billing_period.code }}</td><td>{{ b.consumption }} m3</td><td>{{ b.total_amount }}</td><td>{{ b.amount_paid }}</td><td>{{ b.outstanding_balance }}</td><td>{{ b.get_status_display }}</td></tr>
+        {% empty %}<tr><td colspan="7" class="text-center text-muted py-2">No bills.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card kpi-card">
+  <div class="card-header bg-white fw-bold">Payment History</div>
+  <div class="card-body table-responsive p-0">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Reference</th><th>Bank</th><th>Amount</th><th>Allocated</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for tx in transactions %}
+        <tr><td><a href="{% url 'payments:detail' tx.pk %}">{{ tx.transaction_reference }}</a></td><td>{{ tx.bank_name }}</td><td>{{ tx.amount }}</td><td>{{ tx.allocated_amount }}</td><td>{{ tx.transaction_date }}</td><td>{{ tx.get_status_display }}</td></tr>
+        {% empty %}<tr><td colspan="6" class="text-center text-muted py-2">No payments.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

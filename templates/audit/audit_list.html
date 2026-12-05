@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Audit Logs (Read-Only)</h3>
+<div class="card kpi-card"><div class="card-body table-responsive">
+  <table class="table table-sm">
+    <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Model</th><th>Object ID</th><th>IP</th><th>Details</th></tr></thead>
+    <tbody>
+      {% for log in logs %}
+      <tr><td>{{ log.timestamp }}</td><td>{{ log.user.username|default:"system" }}</td><td><code>{{ log.action }}</code></td><td>{{ log.model_name }}</td><td>{{ log.object_id }}</td><td>{{ log.ip_address|default:"-" }}</td><td class="small">{{ log.details }}</td></tr>
+      {% empty %}<tr><td colspan="7" class="text-center text-muted">No audit logs recorded.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

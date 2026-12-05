@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Ambagiorgis Water Billing{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f7fb; }
+    .sidebar { min-height: 100vh; background: #0d3b66; color: #fff; }
+    .sidebar a { color: #dbeafe; text-decoration: none; padding: 0.6rem 1rem; display: block; border-radius: 0.375rem; }
+    .sidebar a:hover, .sidebar a.active { background: #1d4ed8; color: #fff; }
+    .kpi-card { border: none; border-radius: 0.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="container-fluid">
+  <div class="row">
+    <nav class="col-md-3 col-lg-2 d-md-block sidebar p-3 collapse" id="sidebarMenu">
+      <div class="mb-4">
+        <h5 class="fw-bold mb-0"><i class="bi bi-droplet-fill text-info"></i> Ambagiorgis Water</h5>
+        <small class="text-light opacity-75">{{ user.get_role_display }}</small>
+      </div>
+      <ul class="nav flex-column gap-1">
+        <li><a href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+        <li><a href="{% url 'customers:list' %}"><i class="bi bi-people me-2"></i>Customers</a></li>
+        <li><a href="{% url 'meters:list' %}"><i class="bi bi-speedometer me-2"></i>Water Meters</a></li>
+        {% if user.is_super_admin or user.is_billing_officer or user.is_meter_reader %}
+        <li><a href="{% url 'meters:reading_list' %}"><i class="bi bi-clipboard-data me-2"></i>Meter Readings</a></li>
+        {% endif %}
+        {% if user.is_super_admin or user.is_billing_officer %}
+        <li><a href="{% url 'billing:period_list' %}"><i class="bi bi-calendar3 me-2"></i>Billing Periods</a></li>
+        <li><a href="{% url 'billing:tariff_list' %}"><i class="bi bi-tags me-2"></i>Tariffs</a></li>
+        {% endif %}
+        {% if user.is_super_admin or user.is_billing_officer or user.is_payment_officer %}
+        <li><a href="{% url 'billing:bill_list' %}"><i class="bi bi-receipt me-2"></i>Bills</a></li>
+        <li><a href="{% url 'payments:list' %}"><i class="bi bi-bank me-2"></i>Payments</a></li>
+        {% endif %}
+        {% if user.is_super_admin or user.is_billing_officer %}
+        <li><a href="{% url 'complaints:list' %}"><i class="bi bi-chat-left-text me-2"></i>Complaints</a></li>
+        <li><a href="{% url 'notifications:list' %}"><i class="bi bi-bell me-2"></i>Notifications</a></li>
+        {% endif %}
+        <li><a href="{% url 'reports' %}"><i class="bi bi-bar-chart-line me-2"></i>Reports</a></li>
+        {% if user.is_super_admin %}
+        <hr class="border-light opacity-25">
+        <li><a href="{% url 'accounts:staff_list' %}"><i class="bi bi-person-badge me-2"></i>Staff & RBAC</a></li>
+        <li><a href="{% url 'accounts:settings' %}"><i class="bi bi-gear me-2"></i>System Settings</a></li>
+        <li><a href="{% url 'audit:list' %}"><i class="bi bi-shield-lock me-2"></i>Audit Logs</a></li>
+        {% endif %}
+      </ul>
+      <hr class="border-light opacity-25">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-light btn-sm w-100"><i class="bi bi-box-arrow-right me-1"></i> Logout ({{ user.username }})</button>
+      </form>
+    </nav>
+
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+      <div class="d-flex justify-content-between align-items-center d-md-none mb-3">
+        <span class="fw-bold text-primary">Ambagiorgis Water</span>
+        <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+          <i class="bi bi-list"></i> Menu
+        </button>
+      </div>
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+  <div class="container py-5">
+    {% block auth_content %}{% endblock %}
+  </div>
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

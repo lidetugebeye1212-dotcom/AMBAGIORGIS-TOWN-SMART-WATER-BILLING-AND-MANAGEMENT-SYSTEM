@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="mb-0">{{ bill.bill_number }}</h3>
+    <small class="text-muted">{{ bill.customer.customer_code }} - {{ bill.customer.full_name }} | Period: {{ bill.billing_period.name }}</small>
+  </div>
+  {% if bill.status == 'DRAFT' %}
+    {% if user.is_super_admin or user.is_billing_officer %}
+    <form method="post" action="{% url 'billing:bill_issue' bill.pk %}">{% csrf_token %}<button class="btn btn-success btn-sm">Issue Bill</button></form>
+    {% endif %}
+  {% endif %}
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card kpi-card p-3">
+    <p class="mb-1"><strong>Status:</strong> {{ bill.get_status_display }}</p>
+    <p class="mb-1"><strong>Consumption:</strong> {{ bill.consumption }} m3</p>
+    <p class="mb-1"><strong>Total Amount:</strong> {{ bill.total_amount }} ETB</p>
+    <p class="mb-1"><strong>Amount Paid:</strong> {{ bill.amount_paid }} ETB</p>
+    <p class="mb-0"><strong>Outstanding:</strong> <span class="text-danger fw-bold">{{ bill.outstanding_balance }} ETB</span></p>
+  </div></div>
+  <div class="col-md-6"><div class="card kpi-card p-3">
+    <h6>Line Items (Tariff Snapshot: {{ bill.tariff.name }})</h6>
+    {% for item in items %}
+      <div class="d-flex justify-content-between small border-bottom py-1"><span>{{ item.description }} ({{ item.units }} x {{ item.unit_rate }})</span><strong>{{ item.amount }} ETB</strong></div>
+    {% endfor %}
+  </div></div>
+</div>
+{% if bill.status != 'CANCELLED' and bill.status != 'PAID' %}
+  {% if user.is_super_admin or user.is_billing_officer %}
+  <div class="card kpi-card p-3">
+    <h6>Cancel Bill</h6>
+    <form method="post" action="{% url 'billing:bill_cancel' bill.pk %}" class="d-flex gap-2">
+      {% csrf_token %}
+      <input type="text" name="reason" class="form-control form-control-sm" placeholder="Mandatory cancellation reason" required>
+      <button class="btn btn-outline-danger btn-sm">Cancel Bill</button>
+    </form>
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Generate Draft Bills from Approved Readings</h3>
+<div class="card kpi-card"><div class="card-body">
+  <p><strong>{{ readings.count }}</strong> approved reading(s) ready for billing.</p>
+  <form method="post">{% csrf_token %}
+    <button type="submit" class="btn btn-primary" {% if not readings %}disabled{% endif %}>Generate Draft Bills</button>
+    <a href="{% url 'billing:bill_list' %}" class="btn btn-secondary">Back</a>
+  </form>
+</div></div>
+{% endblock %}

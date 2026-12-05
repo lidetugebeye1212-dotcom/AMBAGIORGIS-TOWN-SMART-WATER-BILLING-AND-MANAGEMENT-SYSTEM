@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Submit Meter Reading</h3>
+<div class="card kpi-card"><div class="card-body">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Submit Reading</button>
+    <a href="{% url 'meters:reading_list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

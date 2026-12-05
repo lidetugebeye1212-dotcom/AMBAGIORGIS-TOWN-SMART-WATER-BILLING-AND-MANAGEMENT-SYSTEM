@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Financial & Operational Reports</h3>
+  <div class="btn-group">
+    <a href="{% url 'export_csv' 'outstanding' %}" class="btn btn-outline-primary btn-sm">CSV: Outstanding</a>
+    <a href="{% url 'export_csv' 'payments' %}" class="btn btn-outline-primary btn-sm">CSV: Payments</a>
+    <a href="{% url 'export_csv' 'readings' %}" class="btn btn-outline-primary btn-sm">CSV: Readings</a>
+    <a href="{% url 'export_csv' 'complaints' %}" class="btn btn-outline-primary btn-sm">CSV: Complaints</a>
+    <a href="{% url 'export_pdf_outstanding' %}" class="btn btn-outline-danger btn-sm">PDF: Outstanding</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card kpi-card p-3"><small class="text-muted">Daily Verified Collection ({{ today }})</small><h4 class="fw-bold text-success">{{ daily_collection }} ETB</h4></div></div>
+  <div class="col-md-6"><div class="card kpi-card p-3"><small class="text-muted">Monthly Verified Collection</small><h4 class="fw-bold text-primary">{{ monthly_collection }} ETB</h4></div></div>
+</div>
+
+<div class="card kpi-card mb-4">
+  <div class="card-header bg-white fw-bold">Outstanding & Overdue Bills</div>
+  <div class="card-body table-responsive">
+    <table class="table table-sm">
+      <thead><tr><th>Bill #</th><th>Customer</th><th>Period</th><th>Total</th><th>Paid</th><th>Balance</th><th>Due Date</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for b in outstanding_bills %}
+        <tr><td>{{ b.bill_number }}</td><td>{{ b.customer.customer_code }} - {{ b.customer.full_name }}</td><td>{{ b.billing_period.code }}</td><td>{{ b.total_amount }}</td><td>{{ b.amount_paid }}</td><td class="fw-bold text-danger">{{ b.outstanding_balance }}</td><td>{{ b.due_date }}</td><td>{{ b.get_status_display }}</td></tr>
+        {% empty %}<tr><td colspan="8" class="text-muted text-center">No outstanding bills.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card kpi-card">
+  <div class="card-header bg-white fw-bold">Unreconciled Verified Bank Transactions</div>
+  <div class="card-body table-responsive">
+    <table class="table table-sm">
+      <thead><tr><th>Reference</th><th>Customer</th><th>Bank</th><th>Amount</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for tx in unreconciled_txs %}
+        <tr><td>{{ tx.transaction_reference }}</td><td>{{ tx.customer.customer_code }}</td><td>{{ tx.bank_name }}</td><td>{{ tx.amount }}</td><td>{{ tx.transaction_date }}</td></tr>
+        {% empty %}<tr><td colspan="5" class="text-muted text-center">All verified transactions reconciled.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

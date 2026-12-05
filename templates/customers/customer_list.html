@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Customers</h3>
+  {% if user.is_super_admin or user.is_billing_officer %}
+  <a href="{% url 'customers:add' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Add Customer</a>
+  {% endif %}
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4"><input type="text" name="q" value="{{ request.GET.q }}" class="form-control form-control-sm" placeholder="Search code, name, phone..."></div>
+  <div class="col-md-3">
+    <select name="category" class="form-select form-select-sm">
+      <option value="">All Categories</option>
+      {% for val, label in categories %}<option value="{{ val }}" {% if request.GET.category == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="status" class="form-select form-select-sm">
+      <option value="">All Statuses</option>
+      {% for val, label in statuses %}<option value="{{ val }}" {% if request.GET.status == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button type="submit" class="btn btn-outline-primary btn-sm w-100">Filter</button></div>
+</form>
+
+<div class="card kpi-card"><div class="card-body table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Code</th><th>Full Name</th><th>Phone</th><th>Category</th><th>Status</th><th>Telegram</th><th></th></tr></thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td><a href="{% url 'customers:detail' c.pk %}">{{ c.customer_code }}</a></td>
+        <td>{{ c.full_name }}</td>
+        <td>{{ c.phone_number }}</td>
+        <td>{{ c.get_category_display }}</td>
+        <td><span class="badge bg-{% if c.status == 'ACTIVE' %}success{% else %}secondary{% endif %}">{{ c.get_status_display }}</span></td>
+        <td>{% if c.is_telegram_linked %}<span class="badge bg-info text-dark">Linked</span>{% else %}<span class="text-muted small">Not linked</span>{% endif %}</td>
+        <td><a href="{% url 'customers:detail' c.pk %}" class="btn btn-outline-primary btn-sm">View</a></td>
+      </tr>
+      {% empty %}<tr><td colspan="7" class="text-center text-muted">No customers found.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if is_paginated %}<div class="mt-2">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</div>{% endif %}
+</div></div>
+{% endblock %}

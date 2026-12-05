@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="mb-0">{{ tx.bank_name }} #{{ tx.transaction_reference }}</h3>
+    <small class="text-muted">{{ tx.customer.customer_code }} - {{ tx.customer.full_name }} | Date: {{ tx.transaction_date }}</small>
+  </div>
+  <span class="badge bg-info text-dark fs-6">{{ tx.get_status_display }}</span>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card kpi-card p-3">
+    <p class="mb-1"><strong>Amount:</strong> {{ tx.amount }} ETB</p>
+    <p class="mb-1"><strong>Allocated:</strong> {{ tx.allocated_amount }} ETB</p>
+    <p class="mb-1"><strong>Unallocated:</strong> <span class="fw-bold text-primary">{{ tx.unallocated_amount }} ETB</span></p>
+    <p class="mb-0"><strong>Reconciled:</strong> {% if tx.reconciled %}Yes{% else %}No{% endif %}</p>
+  </div></div>
+  {% if user.is_super_admin or user.is_payment_officer %}
+  <div class="col-md-6"><div class="card kpi-card p-3">
+    {% if tx.status == 'PENDING' %}
+      <form method="post" action="{% url 'payments:verify' tx.pk %}" class="mb-2">{% csrf_token %}<button class="btn btn-success btn-sm w-100">Verify Bank Transaction</button></form>
+      <form method="post" action="{% url 'payments:reject' tx.pk %}" class="d-flex gap-2">{% csrf_token %}<input type="text" name="reason" class="form-control form-control-sm" placeholder="Rejection reason" required><button class="btn btn-outline-danger btn-sm">Reject</button></form>
+    {% elif tx.status == 'VERIFIED' %}
+      {% if not tx.reconciled %}
+      <form method="post" action="{% url 'payments:reconcile' tx.pk %}" class="mb-2">{% csrf_token %}<button class="btn btn-outline-primary btn-sm w-100">Mark Reconciled with Statement</button></form>
+      {% endif %}
+      <form method="post" action="{% url 'payments:reverse' tx.pk %}" class="d-flex gap-2">{% csrf_token %}<input type="text" name="reason" class="form-control form-control-sm" placeholder="Reversal reason" required><button class="btn btn-outline-danger btn-sm">Reverse</button></form>
+    {% endif %}
+  </div></div>
+  {% endif %}
+</div>
+
+{% if tx.status == 'VERIFIED' and tx.unallocated_amount > 0 %}
+  {% if user.is_super_admin or user.is_payment_officer %}
+  <div class="card kpi-card mb-4"><div class="card-header bg-white fw-bold">Allocate to Unpaid Bills</div>
+    <div class="card-body table-responsive">
+      <table class="table table-sm">
+        <thead><tr><th>Bill #</th><th>Period</th><th>Outstanding</th><th>Allocate Amount</th></tr></thead>
+        <tbody>
+          {% for b in unpaid_bills %}
+          <tr>
+            <td>{{ b.bill_number }}</td><td>{{ b.billing_period.code }}</td><td>{{ b.outstanding_balance }} ETB</td>
+            <td>
+              <form method="post" action="{% url 'payments:allocate' tx.pk %}" class="d-flex gap-2">
+                {% csrf_token %}<input type="hidden" name="bill_id" value="{{ b.pk }}">
+                <input type="number" step="0.01" name="amount" value="{{ b.outstanding_balance }}" class="form-control form-control-sm" style="max-width:140px" required>
+                <button class="btn btn-primary btn-sm">Allocate</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}<tr><td colspan="4" class="text-muted text-center">No unpaid bills for this customer.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+{% endif %}
+
+<div class="card kpi-card"><div class="card-header bg-white fw-bold">Allocations & Receipts</div>
+  <div class="card-body table-responsive p-0">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Receipt #</th><th>Bill</th><th>Amount</th><th>Date</th><th>Reversed</th><th></th></tr></thead>
+      <tbody>
+        {% for a in allocations %}
+        <tr><td>{{ a.receipt_number }}</td><td>{{ a.bill.bill_number }}</td><td>{{ a.amount }} ETB</td><td>{{ a.allocated_at }}</td><td>{% if a.is_reversed %}Yes{% else %}No{% endif %}</td><td><a href="{% url 'payments:receipt' a.pk %}" class="btn btn-outline-secondary btn-sm">Receipt</a></td></tr>
+        {% empty %}<tr><td colspan="6" class="text-center text-muted py-2">No allocations yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

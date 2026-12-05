@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Meter {{ meter.meter_number }} ({{ meter.customer.customer_code }})</h3>
+  {% if meter.status == 'ACTIVE' and user.is_super_admin or meter.status == 'ACTIVE' and user.is_billing_officer %}
+  <a href="{% url 'meters:replace' meter.pk %}" class="btn btn-warning btn-sm">Replace Meter</a>
+  {% endif %}
+</div>
+<div class="card kpi-card mb-4"><div class="card-header bg-white fw-bold">Reading History</div>
+  <div class="card-body table-responsive p-0">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Period</th><th>Date</th><th>Prev</th><th>Curr</th><th>Consumption</th><th>Status</th><th>Suspicious</th></tr></thead>
+      <tbody>
+        {% for r in readings %}
+        <tr><td>{{ r.billing_period.code }}</td><td>{{ r.reading_date }}</td><td>{{ r.previous_reading }}</td><td>{{ r.current_reading }}</td><td>{{ r.consumption }} m3</td><td>{{ r.get_status_display }}</td><td>{% if r.is_suspicious %}<span class="badge bg-danger">Yes</span>{% else %}No{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="7" class="text-center text-muted py-2">No readings yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card kpi-card"><div class="card-header bg-white fw-bold">Replacement History</div>
+  <div class="card-body table-responsive p-0">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Date</th><th>New Meter</th><th>Old Final</th><th>New Initial</th><th>Reason</th></tr></thead>
+      <tbody>
+        {% for rep in replacements %}
+        <tr><td>{{ rep.replacement_date }}</td><td>{{ rep.new_meter.meter_number }}</td><td>{{ rep.old_meter_final_reading }}</td><td>{{ rep.new_meter_initial_reading }}</td><td>{{ rep.reason }}</td></tr>
+        {% empty %}<tr><td colspan="5" class="text-center text-muted py-2">No replacements recorded.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

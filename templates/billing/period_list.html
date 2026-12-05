@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Billing Periods</h3>
+  <a href="{% url 'billing:period_add' %}" class="btn btn-primary btn-sm">Add Billing Period</a>
+</div>
+<div class="card kpi-card"><div class="card-body table-responsive">
+  <table class="table table-hover">
+    <thead><tr><th>Code</th><th>Name</th><th>Start</th><th>End</th><th>Due Date</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for p in periods %}
+      <tr><td>{{ p.code }}</td><td>{{ p.name }}</td><td>{{ p.start_date }}</td><td>{{ p.end_date }}</td><td>{{ p.due_date }}</td><td>{% if p.is_closed %}Closed{% else %}Open{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="6" class="text-center text-muted">No billing periods.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

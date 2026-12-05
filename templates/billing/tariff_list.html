@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Tariffs</h3>
+  {% if user.can_manage_tariffs %}<a href="{% url 'billing:tariff_add' %}" class="btn btn-primary btn-sm">Create Tariff</a>{% endif %}
+</div>
+<div class="card kpi-card"><div class="card-body table-responsive">
+  <table class="table table-hover">
+    <thead><tr><th>Name</th><th>Category</th><th>Fixed Charge</th><th>Effective</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      {% for t in tariffs %}
+      <tr><td>{{ t.name }}</td><td>{{ t.get_category_display }}</td><td>{{ t.fixed_charge }} ETB</td><td>{{ t.effective_from }} to {{ t.effective_to|default:"Ongoing" }}</td><td>{% if t.is_active %}Yes{% else %}No{% endif %}</td><td><a href="{% url 'billing:tariff_detail' t.pk %}" class="btn btn-outline-primary btn-sm">Slabs</a></td></tr>
+      {% empty %}<tr><td colspan="6" class="text-center text-muted">No tariffs configured.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

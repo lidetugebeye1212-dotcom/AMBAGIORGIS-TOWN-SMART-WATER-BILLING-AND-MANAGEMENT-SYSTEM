@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Record Bank Transaction</h3>
+<div class="card kpi-card"><div class="card-body">
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Record</button>
+    <a href="{% url 'payments:list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

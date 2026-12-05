@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ office_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold mb-0">{{ office_name }}</h3>
+    <small class="text-muted">Operational & Financial Overview</small>
+  </div>
+  <a href="{% url 'reports' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-spreadsheet"></i> View Reports</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Active Customers</small><h3 class="fw-bold mt-1">{{ total_customers }}</h3></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Active Meters</small><h3 class="fw-bold mt-1">{{ active_meters }}</h3></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Pending Readings</small><h3 class="fw-bold text-warning mt-1">{{ pending_readings }}</h3></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Bills Issued</small><h3 class="fw-bold mt-1">{{ bills_issued }}</h3></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Total Billed (ETB)</small><h4 class="fw-bold text-primary mt-1">{{ total_billed }}</h4></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Verified Payments (ETB)</small><h4 class="fw-bold text-success mt-1">{{ total_verified_payments }}</h4></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Outstanding Balances (ETB)</small><h4 class="fw-bold text-danger mt-1">{{ outstanding_balances }}</h4></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card kpi-card p-3"><small class="text-muted">Overdue Bills / Pending Complaints</small><h4 class="fw-bold mt-1">{{ overdue_bills }} / {{ pending_complaints }}</h4></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card kpi-card"><div class="card-header bg-white fw-bold">Recent Bills</div>
+      <div class="card-body table-responsive p-0">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Bill #</th><th>Customer</th><th>Total</th><th>Balance</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for b in recent_bills %}
+            <tr>
+              <td>{{ b.bill_number }}</td>
+              <td>{{ b.customer.customer_code }}</td>
+              <td>{{ b.total_amount }}</td>
+              <td>{{ b.outstanding_balance }}</td>
+              <td><span class="badge bg-secondary">{{ b.get_status_display }}</span></td>
+            </tr>
+            {% empty %}<tr><td colspan="5" class="text-center text-muted py-3">No bills yet.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card kpi-card"><div class="card-header bg-white fw-bold">Recent Bank Transactions</div>
+      <div class="card-body table-responsive p-0">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Ref</th><th>Customer</th><th>Bank</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for tx in recent_transactions %}
+            <tr>
+              <td>{{ tx.transaction_reference }}</td>
+              <td>{{ tx.customer.customer_code }}</td>
+              <td>{{ tx.bank_name }}</td>
+              <td>{{ tx.amount }}</td>
+              <td><span class="badge bg-info text-dark">{{ tx.get_status_display }}</span></td>
+            </tr>
+            {% empty %}<tr><td colspan="5" class="text-center text-muted py-3">No transactions yet.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
