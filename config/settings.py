@@ -208,6 +208,13 @@ LOGGING = {
             "formatter": "verbose",
         },
     },
+    "loggers": {
+        "httpx": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
     "root": {
         "handlers": ["console"],
         "level": os.getenv("DJANGO_LOG_LEVEL", "INFO"),

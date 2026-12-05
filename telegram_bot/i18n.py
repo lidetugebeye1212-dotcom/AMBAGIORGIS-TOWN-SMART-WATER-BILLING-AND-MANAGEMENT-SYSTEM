@@ -3,61 +3,58 @@
 MESSAGES = {
     "en": {
         "welcome": (
-            "Welcome to *Ambagiorgis Town Water Office* Smart Bot!\n\n"
-            "Available commands:\n"
-            "/register - Link your customer account with an OTP\n"
-            "/mybill - View your latest water bill\n"
-            "/usage - View recent water consumption & readings\n"
-            "/payment - View payment status & bank payment instructions\n"
-            "/history - View previous bills & payment history\n"
-            "/complaint - Submit a complaint or check complaint status\n"
-            "/help - Show help information"
+            "💧 *AMBAGIORGIS WATER*\n"
+            "_Town Water Office · Customer Service_\n\n"
+            "Welcome! Your water account, bills, and payment updates are just a tap away.\n\n"
+            "Choose a service below, or type /help to see all commands."
         ),
         "not_linked": (
-            "Your Telegram account is not linked to a verified customer account.\n"
-            "Please obtain a linking OTP from Ambagiorgis Town Water Office and run /register."
+            "🔐 *Link your customer account first*\n\n"
+            "Ask the Water Office for a one-time linking code, then choose *Link account* below."
         ),
         "register_prompt": (
-            "To link your account, send your *Customer ID* and *6-digit OTP* separated by a space.\n"
-            "Example: `ATW-00001 482910`"
+            "🔗 *Secure account linking*\n\n"
+            "Send your Customer ID and 6-digit OTP in one message, separated by a space:\n\n"
+            "`ATW-00001 482910`\n\n"
+            "Your OTP is private. Never share it with anyone else."
         ),
-        "register_invalid_format": "Invalid format. Please send: `CUSTOMER_ID OTP` (e.g. `ATW-00001 482910`).",
-        "register_success": "Your Telegram account has been securely linked to *{name}* ({code}).",
+        "register_invalid_format": (
+            "⚠️ *That format doesn't look right*\n\n"
+            "Send your Customer ID and 6-digit OTP separated by a space:\n"
+            "`ATW-00001 482910`"
+        ),
+        "register_success": "✅ *Account linked successfully*\n\nWelcome, *{name}*!\nCustomer ID: `{code}`",
         "payment_instructions": (
-            "*Official Bank Payment Instructions*\n"
+            "💳 *How to pay your water bill*\n\n"
             "1. Pay your bill at an authorized bank branch or mobile banking app.\n"
             "2. Keep your bank transaction reference number.\n"
             "3. Submit or present the reference at Ambagiorgis Town Water Office for verification.\n"
-            "4. You will receive a Telegram confirmation once verified."
+            "4. You’ll receive a Telegram update after verification."
         ),
         "help": (
-            "*Ambagiorgis Town Water Office Bot Help*\n\n"
-            "Use /register to link your account.\n"
-            "Use /mybill to check your latest bill.\n"
-            "Use /usage to see recent meter readings.\n"
-            "Use /payment for payment status and instructions.\n"
-            "Use /history for past bills and payments.\n"
-            "Use /complaint to report an issue or check complaint status."
+            "📖 *YOUR WATER SERVICES*\n\n"
+            "🔗 /register — Link your customer account\n"
+            "🧾 /mybill — View your latest bill\n"
+            "💧 /usage — Check recent consumption\n"
+            "💳 /payment — Payment status and instructions\n"
+            "📚 /history — Previous bills and payments\n"
+            "📝 /complaint — Report a water-service issue\n\n"
+            "Choose a button below to get started."
         ),
     },
     "am": {
         "welcome": (
-            "እንኳን ወደ *አምባጊዮርጊስ ከተማ ውሃ ጽ/ቤት* ቴሌግራም ቦት በደህና መጡ!\n\n"
-            "የሚገኙ ትዕዛዞች:\n"
-            "/register - መለያዎን በOTP ያገናኙ\n"
-            "/mybill - የቅርብ ጊዜ የውሃ ሂሳብዎን ይመልከቱ\n"
-            "/usage - የውሃ ፍጆታ ታሪክዎን ይመልከቱ\n"
-            "/payment - የክፍያ ሁኔታ እና መመሪያ\n"
-            "/history - ያለፉ ሂሳቦች እና ክፍያዎች\n"
-            "/complaint - ቅሬታ ያቅርቡ\n"
-            "/help - እገዛ"
+            "💧 *አምባጊዮርጊስ ውሃ*\n"
+            "_የከተማ ውሃ ጽ/ቤት · የደንበኛ አገልግሎት_\n\n"
+            "እንኳን ደህና መጡ! የውሃ ሂሳብዎን፣ ፍጆታዎን እና የክፍያ መረጃዎን በቀላሉ ይመልከቱ።\n\n"
+            "ከታች አገልግሎት ይምረጡ ወይም /help ይጠቀሙ።"
         ),
-        "not_linked": "የቴሌግራም መለያዎ ገና ከደንበኛ መለያ ጋር አልተገናኘም። እባክዎ /register ይጠቀሙ።",
-        "register_prompt": "መለያዎን ለማገናኘት የደንበኛ መለያ ቁጥርዎን እና ባለ 6-አሃዝ OTP በክፍተት ይላኩ (ለምሳሌ: `ATW-00001 482910`)።",
-        "register_invalid_format": "የተሳሳተ ቅርጸት። እባክዎ `CUSTOMER_ID OTP` ይላኩ።",
-        "register_success": "የቴሌግራም መለያዎ ከ *{name}* ({code}) ጋር በተሳካ ሁኔታ ተገናኝቷል።",
-        "payment_instructions": "እባክዎ ክፍያዎን በተፈቀደ ባንክ ይፈጽሙ እና የግብይት ማጣቀሻ ቁጥሩን ለውሃ ጽ/ቤት ያቅርቡ።",
-        "help": "ለእገዛ /mybill, /usage, /payment, /history ወይም /complaint ይጠቀሙ።",
+        "not_linked": "🔐 *መለያዎን ያገናኙ*\n\nከውሃ ጽ/ቤቱ የአንድ ጊዜ ማረጋገጫ ኮድ ይጠይቁ፣ ከዚያ *መለያ አገናኝ* የሚለውን ይምረጡ።",
+        "register_prompt": "🔗 *ደህንነቱ የተጠበቀ የመለያ ማገናኛ*\n\nየደንበኛ መለያ ቁጥርዎን እና ባለ 6-አሃዝ OTP በክፍተት ይላኩ፦\n\n`ATW-00001 482910`\n\nOTPዎን ለማንም አያጋሩ።",
+        "register_invalid_format": "⚠️ *ቅርጸቱ ትክክል አይደለም*\n\nየደንበኛ መለያ ቁጥርዎን እና ባለ 6-አሃዝ OTP በክፍተት ይላኩ፦\n`ATW-00001 482910`",
+        "register_success": "✅ *መለያዎ ተገናኝቷል*\n\nእንኳን ደህና መጡ *{name}*!\nየደንበኛ ቁጥር፦ `{code}`",
+        "payment_instructions": "💳 *የውሃ ሂሳብ ክፍያ*\n\n1. በተፈቀደ ባንክ ወይም በሞባይል ባንክ ይክፈሉ።\n2. የግብይት ማጣቀሻ ቁጥሩን ይያዙ።\n3. ቁጥሩን ለውሃ ጽ/ቤት ያቅርቡ።\n4. ክፍያዎ ሲረጋገጥ በቴሌግራም ይደርስዎታል።",
+        "help": "📖 *የውሃ አገልግሎቶች*\n\n🔗 /register — መለያ ያገናኙ\n🧾 /mybill — የቅርብ ጊዜ ሂሳብ\n💧 /usage — የውሃ ፍጆታ\n💳 /payment — የክፍያ ሁኔታ\n📚 /history — ያለፉ ሂሳቦችና ክፍያዎች\n📝 /complaint — ችግር ሪፖርት ያድርጉ\n\nከታች አገልግሎት ይምረጡ።",
     },
 }
 
