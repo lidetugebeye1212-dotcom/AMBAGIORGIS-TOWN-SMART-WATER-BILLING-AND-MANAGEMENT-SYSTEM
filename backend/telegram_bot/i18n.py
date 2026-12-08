@@ -39,6 +39,8 @@ MESSAGES = {
             "💳 /payment — Payment status and instructions\n"
             "📚 /history — Previous bills and payments\n"
             "📝 /complaint — Report a water-service issue\n\n"
+            "📋 /complaints — Check your complaint status\n"
+            "🌐 /language — Choose English or Amharic\n\n"
             "Choose a button below to get started."
         ),
     },
@@ -54,7 +56,7 @@ MESSAGES = {
         "register_invalid_format": "⚠️ *ቅርጸቱ ትክክል አይደለም*\n\nየደንበኛ መለያ ቁጥርዎን እና ባለ 6-አሃዝ OTP በክፍተት ይላኩ፦\n`ATW-00001 482910`",
         "register_success": "✅ *መለያዎ ተገናኝቷል*\n\nእንኳን ደህና መጡ *{name}*!\nየደንበኛ ቁጥር፦ `{code}`",
         "payment_instructions": "💳 *የውሃ ሂሳብ ክፍያ*\n\n1. በተፈቀደ ባንክ ወይም በሞባይል ባንክ ይክፈሉ።\n2. የግብይት ማጣቀሻ ቁጥሩን ይያዙ።\n3. ቁጥሩን ለውሃ ጽ/ቤት ያቅርቡ።\n4. ክፍያዎ ሲረጋገጥ በቴሌግራም ይደርስዎታል።",
-        "help": "📖 *የውሃ አገልግሎቶች*\n\n🔗 /register — መለያ ያገናኙ\n🧾 /mybill — የቅርብ ጊዜ ሂሳብ\n💧 /usage — የውሃ ፍጆታ\n💳 /payment — የክፍያ ሁኔታ\n📚 /history — ያለፉ ሂሳቦችና ክፍያዎች\n📝 /complaint — ችግር ሪፖርት ያድርጉ\n\nከታች አገልግሎት ይምረጡ።",
+        "help": "📖 *የውሃ አገልግሎቶች*\n\n🔗 /register — መለያ ያገናኙ\n🧾 /mybill — የቅርብ ጊዜ ሂሳብ\n💧 /usage — የውሃ ፍጆታ\n💳 /payment — የክፍያ ሁኔታ\n📚 /history — ያለፉ ሂሳቦችና ክፍያዎች\n📝 /complaint — ችግር ሪፖርት ያድርጉ\n📋 /complaints — የቅሬታ ሁኔታ ይመልከቱ\n🌐 /language — እንግሊዝኛ ወይም አማርኛ ይምረጡ\n\nከታች አገልግሎት ይምረጡ።",
     },
 }
 

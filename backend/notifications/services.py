@@ -94,8 +94,8 @@ def queue_customer_notification(
 
             send_telegram_notification_task.delay(notif.pk)
         except Exception:
-            # Fallback if Celery broker is not running
-            pass
+            # Fallback to synchronous delivery when Celery broker is not running
+            deliver_notification_sync(notif)
 
     return notif
 

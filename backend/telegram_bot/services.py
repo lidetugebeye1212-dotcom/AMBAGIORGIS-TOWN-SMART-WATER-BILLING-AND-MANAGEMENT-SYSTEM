@@ -8,6 +8,7 @@ from django.utils import timezone
 from accounts.models import SystemSetting
 from audit.services import log_action
 from billing.models import Bill
+from complaints.models import Complaint
 from customers.models import Customer
 from meters.models import MeterReading
 from payments.models import BankTransaction
@@ -102,14 +103,32 @@ def verify_and_link_telegram(
     return account
 
 
-def get_customer_by_telegram_id(telegram_user_id: int) -> Customer | None:
-    """Identify a customer strictly from their verified Telegram user ID."""
-    account = (
+def get_telegram_account_by_user_id(telegram_user_id: int) -> TelegramAccount | None:
+    return (
         TelegramAccount.objects.select_related("customer")
         .filter(telegram_user_id=telegram_user_id, is_verified=True, customer__status=Customer.Status.ACTIVE)
         .first()
     )
+
+
+def get_customer_by_telegram_id(telegram_user_id: int) -> Customer | None:
+    """Identify a customer strictly from their verified Telegram user ID."""
+    account = get_telegram_account_by_user_id(telegram_user_id)
     return account.customer if account else None
+
+
+def get_customer_language(telegram_user_id: int) -> str:
+    account = get_telegram_account_by_user_id(telegram_user_id)
+    return account.language if account else "en"
+
+
+def set_customer_language(telegram_user_id: int, language: str) -> bool:
+    if language not in (TelegramAccount.Language.ENGLISH, TelegramAccount.Language.AMHARIC):
+        return False
+    updated = TelegramAccount.objects.filter(
+        telegram_user_id=telegram_user_id, is_verified=True
+    ).update(language=language)
+    return updated > 0
 
 
 def get_latest_bill_for_customer(customer: Customer) -> Bill | None:
@@ -123,7 +142,7 @@ def get_latest_bill_for_customer(customer: Customer) -> Bill | None:
 
 
 def get_recent_readings_for_customer(customer: Customer, limit: int = 5):
-    return (
+    return list(
         MeterReading.objects.filter(meter__customer=customer, status=MeterReading.Status.APPROVED)
         .select_related("meter", "billing_period")
         .order_by("-reading_date", "-id")[:limit]
@@ -131,7 +150,14 @@ def get_recent_readings_for_customer(customer: Customer, limit: int = 5):
 
 
 def get_recent_payments_for_customer(customer: Customer, limit: int = 5):
-    return (
+    return list(
         BankTransaction.objects.filter(customer=customer)
         .order_by("-transaction_date", "-id")[:limit]
+    )
+
+
+def get_recent_complaints_for_customer(customer: Customer, limit: int = 5):
+    return list(
+        Complaint.objects.filter(customer=customer)
+        .order_by("-created_at")[:limit]
     )

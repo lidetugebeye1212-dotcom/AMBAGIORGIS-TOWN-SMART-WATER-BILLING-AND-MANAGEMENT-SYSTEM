@@ -20,7 +20,7 @@ python manage.py migrate
 python manage.py seed_sample_data
 python manage.py test tests
 python manage.py runserver
-```
+```usernamehp lidetu@ password
    Task	Command
    Apply migrations	docker compose exec web python manage.py migrate
    Create migrations	docker compose exec web python manage.py makemigrations
