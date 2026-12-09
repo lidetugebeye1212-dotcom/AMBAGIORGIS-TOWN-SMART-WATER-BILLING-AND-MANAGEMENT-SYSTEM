@@ -168,6 +168,25 @@ class CustomerViewSet(viewsets.ModelViewSet):
         log_action(request.user, "CUSTOMER_DEACTIVATED", instance=customer, request=request)
         return Response({"status": customer.status})
 
+    @action(detail=True, methods=["post"])
+    def reactivate(self, request, pk=None):
+        if not (request.user.is_super_admin or request.user.is_billing_officer):
+            raise PermissionDenied("Not authorized.")
+        customer = self.get_object()
+        if customer.status == Customer.Status.ACTIVE:
+            return Response({"detail": "Customer is already active."}, status=status.HTTP_400_BAD_REQUEST)
+        old_status = customer.status
+        customer.status = Customer.Status.ACTIVE
+        customer.save(update_fields=["status", "updated_at"])
+        log_action(
+            request.user,
+            "CUSTOMER_REACTIVATED",
+            instance=customer,
+            details={"customer_code": customer.customer_code, "old_status": old_status},
+            request=request,
+        )
+        return Response({"status": customer.status})
+
     @action(detail=True, methods=["post"], url_path="telegram-otp")
     def telegram_otp(self, request, pk=None):
         if not (request.user.is_super_admin or request.user.is_billing_officer):

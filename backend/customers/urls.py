@@ -10,4 +10,5 @@ urlpatterns = [
     path("<int:pk>/edit/", views.CustomerUpdateView.as_view(), name="edit"),
     path("<int:pk>/deactivate/", views.customer_deactivate_view, name="deactivate"),
     path("<int:pk>/telegram-otp/", views.generate_telegram_otp_view, name="telegram_otp"),
+    path("<int:pk>/reactivate/", views.customer_reactivate_view, name="reactivate"),
 ]

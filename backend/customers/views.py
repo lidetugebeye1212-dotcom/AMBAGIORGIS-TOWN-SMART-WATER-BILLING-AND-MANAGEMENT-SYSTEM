@@ -151,3 +151,22 @@ def generate_telegram_otp_view(request, pk):
             f"Telegram Linking OTP for {customer.customer_code}: {code} (share securely with the customer).",
         )
     return redirect("customers:detail", pk=customer.pk)
+@role_required(User.Role.SUPER_ADMIN, User.Role.BILLING_OFFICER)
+def customer_reactivate_view(request, pk):
+    customer = get_object_or_404(Customer, pk=pk)
+    if request.method == "POST":
+        if customer.status == Customer.Status.ACTIVE:
+            messages.info(request, f"Customer {customer.customer_code} is already active.")
+        else:
+            old_status = customer.status
+            customer.status = Customer.Status.ACTIVE
+            customer.save(update_fields=["status", "updated_at"])
+            log_action(
+                request.user,
+                "CUSTOMER_REACTIVATED",
+                instance=customer,
+                details={"customer_code": customer.customer_code, "old_status": old_status},
+                request=request,
+            )
+            messages.success(request, f"Customer {customer.customer_code} reactivated.")
+    return redirect("customers:detail", pk=customer.pk)

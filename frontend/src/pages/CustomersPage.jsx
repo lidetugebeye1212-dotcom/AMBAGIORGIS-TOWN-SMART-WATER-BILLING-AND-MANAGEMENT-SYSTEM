@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { KeyRound, Plus, UserX } from "lucide-react";
+import { KeyRound, Plus, UserCheck, UserX } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
@@ -63,7 +63,16 @@ export default function CustomersPage() {
       setErr(e.message);
     }
   }
-
+  async function handleReactivate(id) {
+    setErr("");
+    try {
+      await apiRequest(`/customers/${id}/reactivate/`, { method: "POST" });
+      setMsg("Customer reactivated.");
+      load();
+    } catch (e) {
+      setErr(e.message);
+    }
+  }
   return (
     <div>
       <div className="page-header">
@@ -127,9 +136,11 @@ export default function CustomersPage() {
                   {canEdit && (
                     <>
                       <button className="btn btn-outline btn-sm" onClick={() => handleOtp(c.id)} title="Generate Telegram OTP"><KeyRound size={13} /> OTP</button>
-                      {c.status === "ACTIVE" && (
-                        <button className="btn btn-danger btn-sm" onClick={() => handleDeactivate(c.id)} title="Deactivate"><UserX size={13} /></button>
-                      )}
+                     {c.status === "ACTIVE" ? (
+  <button className="btn btn-danger btn-sm" onClick={() => handleDeactivate(c.id)} title="Deactivate"><UserX size={13} /></button>
+) : (
+  <button className="btn btn-success btn-sm" onClick={() => handleReactivate(c.id)} title="Reactivate"><UserCheck size={13} /> Reactivate</button>
+)}
                     </>
                   )}
                 </td>
