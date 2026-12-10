@@ -52,3 +52,5 @@ The Vite dev server runs at `http://localhost:5173` and proxies `/api` and `/rep
 cd backend
 python manage.py run_telegram_bot
 ```
+the got BAD /Gateway  nignx  error 
+1,docker compose restart nginx

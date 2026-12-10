@@ -51,3 +51,19 @@ class TelegramLinkingOTP(models.Model):
 
     def __str__(self) -> str:
         return f"OTP for {self.customer.customer_code} (expires {self.expires_at:%Y-%m-%d %H:%M})"
+
+
+class TelegramLanguagePreference(models.Model):
+    """Stores a Telegram user's language before customer linking."""
+
+    telegram_user_id = models.BigIntegerField(unique=True, db_index=True)
+    language = models.CharField(
+        max_length=10,
+        choices=TelegramAccount.Language.choices,
+        default=TelegramAccount.Language.ENGLISH,
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Telegram user {self.telegram_user_id}: {self.language}"
+
