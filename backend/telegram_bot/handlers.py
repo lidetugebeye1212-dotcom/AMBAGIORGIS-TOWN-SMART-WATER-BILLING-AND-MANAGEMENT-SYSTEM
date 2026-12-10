@@ -1,3 +1,4 @@
+# telegram_bot/handlers.py
 import logging
 from asgiref.sync import sync_to_async
 from django.core.exceptions import ValidationError

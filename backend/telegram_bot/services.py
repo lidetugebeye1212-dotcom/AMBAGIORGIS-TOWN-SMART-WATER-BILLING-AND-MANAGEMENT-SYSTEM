@@ -1,3 +1,4 @@
+# telegram_bot/services.py
 import secrets
 from datetime import timedelta
 from django.contrib.auth.hashers import check_password, make_password

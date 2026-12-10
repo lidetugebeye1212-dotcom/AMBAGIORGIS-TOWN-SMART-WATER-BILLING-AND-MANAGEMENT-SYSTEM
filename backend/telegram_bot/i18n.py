@@ -1,3 +1,4 @@
+# backend/telegram_bot/i18n.py
 """Localization catalog for Telegram Bot (English and Amharic-ready)."""
 
 MESSAGES = {
